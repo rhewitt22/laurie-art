@@ -1,0 +1,26 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'Laurie Hewitt Art'
+
+[params]
+  description = 'Annapolis artist Laurie Hewitt shares her collection of oil paintings, pastels, watercolors, and wildlife illustrations.'
+
+[[menus.main]]
+  name = 'Home'
+  pageRef = '/'
+  weight = 10
+
+[[menus.main]]
+  name = 'Portfolio'
+  pageRef = '/portfolio'
+  weight = 20
+
+[[menus.main]]
+  name = 'About'
+  pageRef = '/about'
+  weight = 30
+
+[[menus.main]]
+  name = 'Contact'
+  pageRef = '/contact'
+  weight = 40
