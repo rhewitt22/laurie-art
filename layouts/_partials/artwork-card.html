@@ -11,7 +11,7 @@
 
   {{- $status := $work.Params.status }}
   {{- $statusLower := lower (or $status "") }}
-  {{- $isSold := or (eq $statusLower "sold") (strings.Contains $statusLower "private") (strings.Contains $statusLower "not for sale") }}
+  {{- $isSold := or (strings.Contains $statusLower "sold") (strings.Contains $statusLower "commissioned") (strings.Contains $statusLower "private") (strings.Contains $statusLower "not for sale") }}
   {{- $statusClass := "badge--lavender" }}
   {{- if $isSold }}
     {{- $statusClass = "badge--water" }}
