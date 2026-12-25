@@ -1,44 +1,203 @@
 {{ define "main" }}
-  <section class="hero">
-    {{- with .Params.hero_image }}
-      {{- with $.Resources.Get . }}
-        {{- $hero := .Resize "1400x webp q85" }}
-        <figure class="hero-figure">
-          <img src="{{ $hero.RelPermalink }}" width="{{ $hero.Width }}" height="{{ $hero.Height }}" alt="{{ $.Params.hero_alt }}" fetchpriority="high" decoding="async">
-          {{- with $.Params.hero_title }}
-          <figcaption>{{ . }}</figcaption>
+  {{/* ---- 1. Hero Band (Sunlit Linen Canvas) ---- */}}
+  <section class="band band--linen hero-band">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Annapolis, Maryland &middot; Oils &amp; Pastels</p>
+        <h1 class="display-lg hero-title">Impressionist <em>Landscapes</em> &amp; Luminous Still Lifes</h1>
+        <p class="body-lg hero-lead">
+          Chesapeake marshlands, quiet coastal waters, and painterly still lifes created in oils, pastels, and watercolors by Annapolis fine artist Laurie Hewitt.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="{{ "/portfolio/" | relURL }}">Explore Portfolio</a>
+          <a class="btn btn-secondary" href="{{ "/contact/" | relURL }}#commission">Commission a Work</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Primary Mediums</span>
+            <span class="hero-meta-value">Oils &amp; Pastels</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Exhibitions</span>
+            <span class="hero-meta-value">Maryland Federation of Art</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Commissions</span>
+            <span class="hero-meta-value">Open by Inquiry</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        {{- $heroDetail := site.GetPage "/portfolio/oil-paintings/cox-creek-kent-island" }}
+        {{- with .Params.hero_image }}
+          {{- with $.Resources.Get . }}
+            {{- $hero := .Resize "1400x webp q85" }}
+            <figure class="hero-frame">
+              <div class="hero-frame-inner">
+                {{- with $heroDetail }}
+                <a class="artwork-link" href="{{ .RelPermalink }}">
+                  <img src="{{ $hero.RelPermalink }}" width="{{ $hero.Width }}" height="{{ $hero.Height }}" alt="{{ $.Params.hero_alt }}" fetchpriority="high" decoding="async">
+                </a>
+                {{- else }}
+                <img src="{{ $hero.RelPermalink }}" width="{{ $hero.Width }}" height="{{ $hero.Height }}" alt="{{ $.Params.hero_alt }}" fetchpriority="high" decoding="async">
+                {{- end }}
+              </div>
+              {{- with $.Params.hero_title }}
+              <figcaption class="hero-placard">
+                {{- with $heroDetail }}
+                <a class="hero-placard-title" href="{{ .RelPermalink }}" style="text-decoration: none;">{{ $.Params.hero_title }}</a>
+                {{- else }}
+                <span class="hero-placard-title">{{ . }}</span>
+                {{- end }}
+                <span class="hero-placard-meta">Oil on Canvas Panel &middot; Featured Work</span>
+              </figcaption>
+              {{- end }}
+            </figure>
           {{- end }}
-        </figure>
-      {{- end }}
-    {{- end }}
-    <div class="hero-quote">
-      {{ .Content }}
+        {{- end }}
+      </div>
     </div>
   </section>
 
+  {{/* ---- 2. Portfolio Collections Band (Warm Raw Linen) ---- */}}
   {{- with site.GetPage "/portfolio" }}
-  <section class="home-portfolio" aria-labelledby="collections-heading">
-    <div class="section-heading">
-      <h2 id="collections-heading">Portfolio</h2>
-      <a href="{{ .RelPermalink }}">View all collections</a>
-    </div>
-    <div class="collection-grid">
-      {{- range .Pages.ByWeight }}
-      <a class="collection-card" href="{{ .RelPermalink }}">
-        {{- $page := . }}
-        {{- with $page.Params.cover }}
-          {{- with $page.Resources.Get . }}
-            {{- $thumb := .Fill "640x480 Center webp q82" }}
-            <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $page.Title }}" loading="lazy" decoding="async">
-          {{- end }}
-        {{- end }}
-        <div class="collection-card-body">
-          <h3>{{ .Title }}</h3>
-          <p class="collection-count">{{ len .Params.artworks }} works</p>
+  <section class="band band--warm" aria-labelledby="collections-heading">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-copy">
+          <p class="eyebrow">Portfolio Collections</p>
+          <h2 id="collections-heading" class="headline-lg">Paintings &amp; <em>Drawings</em></h2>
         </div>
-      </a>
-      {{- end }}
+        <a class="section-link" href="{{ .RelPermalink }}">View all collections &rarr;</a>
+      </div>
+
+      <div class="collection-grid collection-grid--four">
+        {{- range $idx, $page := .Sections.ByWeight }}
+        {{- $slug := path.Base $page.RelPermalink }}
+        {{- $badgeClass := "badge--water" }}
+        {{- if or (eq $slug "oil-paintings") (eq $slug "pastels") }}
+          {{- $badgeClass = "badge--lavender" }}
+        {{- end }}
+        <a class="collection-card" href="{{ $page.RelPermalink }}">
+          {{- with $page.Params.cover }}
+            {{- with $page.Resources.Get . }}
+              {{- $thumb := .Fill "640x480 Center webp q82" }}
+              <div class="collection-card-media">
+                <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $page.Title }}" loading="lazy" decoding="async">
+              </div>
+            {{- end }}
+          {{- end }}
+          <div class="collection-card-body">
+            <div class="collection-card-top">
+              <span class="badge {{ $badgeClass }}">{{ len $page.RegularPages }} works</span>
+            </div>
+            <h3>{{ $page.Title }}</h3>
+            {{- with $page.Description }}
+            <p class="collection-desc">{{ . | truncate 92 }}</p>
+            {{- end }}
+            <span class="collection-card-cta">Explore &rarr;</span>
+          </div>
+        </a>
+        {{- end }}
+      </div>
     </div>
   </section>
   {{- end }}
+
+  {{/* ---- 3. Selected Oils & Pastels Band (Sunlit Linen Canvas) ---- */}}
+  {{- $featuredPaths := slice
+    "/portfolio/oil-paintings/tea-biscuit"
+    "/portfolio/pastels/severn-river-bridge"
+    "/portfolio/oil-paintings/dunes-at-4pm"
+    "/portfolio/pastels/water-lily-at-winterthur"
+    "/portfolio/oil-paintings/october-still-life"
+    "/portfolio/pastels/spa-creek"
+  }}
+  <section class="band band--linen" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-copy">
+          <p class="eyebrow">Gallery Highlights</p>
+          <h2 id="featured-heading" class="headline-lg">Selected Oils &amp; <em>Pastels</em></h2>
+          <p class="body-sm">Select any painting to view full details, metadata, and inquiry options.</p>
+        </div>
+        <a class="section-link" href="{{ "/portfolio/oil-paintings/" | relURL }}">Browse Oil Paintings &rarr;</a>
+      </div>
+
+      <div class="artwork-grid artwork-grid--featured">
+        {{- range $featuredPaths }}
+          {{- with site.GetPage . }}
+            {{- partial "artwork-card.html" (dict "work" . "crop" true) }}
+          {{- end }}
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* ---- 4. Artist Quote & Lineage Band (Soft Celadon Wash) ---- */}}
+  <section class="band band--sage" aria-labelledby="studio-heading">
+    <div class="container quote-layout">
+      <div class="quote-primary">
+        <p class="eyebrow">A Life of Learning</p>
+        <div class="editorial-quote">
+          {{ .Content }}
+        </div>
+      </div>
+
+      <aside class="quote-aside">
+        <div class="quote-aside-card">
+          <span class="badge badge--sage">The Artist</span>
+          <h3 id="studio-heading" style="margin-top: 0.75rem;">From a Family of Artists</h3>
+          <p>
+            Trained at the Corcoran School of Art and Rhode Island School of Design, Laurie spent 34 years illustrating wildlife before devoting her studio to plein air landscapes and still lifes in Annapolis.
+          </p>
+          <a class="btn btn-outline btn-sm" href="{{ "/about/" | relURL }}">Read Laurie&rsquo;s Story &rarr;</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {{/* ---- 5. Commissions Invitation Band (Pale Water Blue) ---- */}}
+  <section class="band band--water" aria-labelledby="commissions-heading">
+    <div class="container commission-grid">
+      <div class="commission-copy">
+        <p class="eyebrow">Bespoke Studio Work</p>
+        <h2 id="commissions-heading" class="headline-lg">Commission an Original <em>Oil or Pastel</em></h2>
+        <p class="body-lg">
+          Whether a cherished Chesapeake shoreline, a family homestead, or a luminous still life tailored to your space, Laurie welcomes personal commissions and inquiries on existing works.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="{{ "/contact/" | relURL }}#commission">Inquire About a Commission</a>
+          <a class="btn btn-outline" href="{{ "/portfolio/pastels/" | relURL }}">View Pastels</a>
+        </div>
+      </div>
+
+      <div class="commission-steps">
+        <ol class="step-list">
+          <li class="step-item">
+            <span class="step-number">1</span>
+            <div>
+              <h3>Share Your Subject</h3>
+              <p>Tell Laurie about the place, scene, or still life you envision, along with preferred size and medium.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-number">2</span>
+            <div>
+              <h3>Palette &amp; Composition</h3>
+              <p>Collaborate on reference photos, framing proportions, and impressionist color harmony.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-number">3</span>
+            <div>
+              <h3>Studio Creation</h3>
+              <p>Your painting is crafted by hand in Annapolis in archival oils or soft pastels and prepared for delivery.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
 {{ end }}

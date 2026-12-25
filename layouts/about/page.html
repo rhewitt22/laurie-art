@@ -1,55 +1,118 @@
 {{ define "main" }}
   <article class="about-page">
-    <h1>{{ .Title }}</h1>
+    {{/* ---- 1. Biography Band (Sunlit Linen Canvas) ---- */}}
+    <section class="band band--linen">
+      <div class="container">
+        <header class="page-header" style="margin-bottom: clamp(2rem, 4vw, 3rem);">
+          <p class="eyebrow">The Artist &middot; Annapolis, Maryland</p>
+          <h1 class="display-lg">{{ .Title }} <em>Laurie Hewitt</em></h1>
+        </header>
 
-    <div class="about-bio">
-      {{- with .Params.portrait }}
-        {{- with $.Resources.Get . }}
-          {{- $portrait := .Resize "640x webp q85" }}
-          <figure class="about-portrait">
-            <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="{{ $.Params.portrait_alt }}" fetchpriority="high" decoding="async">
-          </figure>
-        {{- end }}
-      {{- end }}
-      <div class="about-text">
-        {{ .Content }}
-      </div>
-    </div>
-
-    {{- with .Params.family_artworks }}
-    <section class="about-section" aria-labelledby="family-art-heading">
-      <h2 id="family-art-heading">Family of Artists</h2>
-      <p>Examples of work by my great-aunt Nan Sheets, my grandmother, grandfather, and mother.</p>
-      <div class="artwork-grid">
-        {{- range . }}
-          {{- $art := . }}
-          {{- with $.Resources.Get $art.image }}
-            {{- $thumb := .Resize "640x webp q82" }}
-            <figure class="artwork-card">
-              <a href="{{ .RelPermalink }}" target="_blank" rel="noopener">
-                <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $art.alt }}" loading="lazy" decoding="async">
-              </a>
-              <figcaption>{{ $art.caption }}</figcaption>
-            </figure>
+        <div class="about-bio-grid">
+          {{- with .Params.portrait }}
+            {{- with $.Resources.Get . }}
+              {{- $portrait := .Resize "640x webp q85" }}
+              <div class="about-portrait-col">
+                <figure class="about-portrait">
+                  <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="{{ $.Params.portrait_alt }}" fetchpriority="high" decoding="async">
+                  <figcaption>{{ $.Params.portrait_alt }}</figcaption>
+                </figure>
+              </div>
+            {{- end }}
           {{- end }}
-        {{- end }}
+
+          <div class="about-text-col">
+            <div class="about-text">
+              {{ .Content }}
+            </div>
+            <div class="about-affiliations">
+              <div class="badge-row">
+                <span class="badge badge--lavender">Maryland Federation of Art</span>
+                <span class="badge badge--lavender">Maryland Hall for the Arts</span>
+                <span class="badge badge--sage">Corcoran &amp; RISD</span>
+                <span class="badge badge--water">AACC Continuing Ed Faculty</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {{/* ---- 2. Family of Artists Band (Soft Celadon Wash) ---- */}}
+    {{- with .Params.family_artworks }}
+    <section class="band band--sage" aria-labelledby="family-art-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <p class="eyebrow">Artistic Heritage</p>
+            <h2 id="family-art-heading" class="headline-lg">Family of <em>Artists</em></h2>
+            <p class="body-lg">{{ or $.Params.family_intro "Family artists include my Great Aunt Nan Sheets from Oklahoma City, OK, my grandmother Jeanette Quick Alexander, my grandfather Roy Alexander, and mother, Barbara Alexander Kriss." }}</p>
+          </div>
+        </div>
+
+        <div class="artwork-grid artwork-grid--four">
+          {{- range . }}
+            {{- $art := . }}
+            {{- with $.Resources.Get $art.image }}
+              {{- $thumb := .Resize "640x webp q84" }}
+              <figure class="artwork-card">
+                <a class="artwork-link" href="{{ .RelPermalink }}" target="_blank" rel="noopener" data-lightbox-trigger data-inquirable="false" data-title="{{ $art.caption }}" data-medium="Family Collection" data-alt="{{ $art.alt }}">
+                  <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $art.alt }}" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="artwork-placard">
+                  <span class="artwork-placard-title">{{ $art.caption }}</span>
+                  <span class="artwork-placard-meta">Family Collection</span>
+                </figcaption>
+              </figure>
+            {{- end }}
+          {{- end }}
+        </div>
       </div>
     </section>
     {{- end }}
 
+    {{/* ---- 3. Shows & Exhibitions Band (Sunlit Linen Canvas) ---- */}}
     {{- with .Params.shows }}
-    <section class="about-section" aria-labelledby="shows-heading">
-      <h2 id="shows-heading">Shows &amp; Exhibitions</h2>
-      <ul class="shows-list">
-        {{- range . }}
-        <li>
-          <strong>{{ .title }}</strong>
-          <span>{{ .venue }}</span>
-          <time>{{ .date }}</time>
-        </li>
-        {{- end }}
-      </ul>
+    <section class="band band--linen" aria-labelledby="shows-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <p class="eyebrow">Exhibition Record</p>
+            <h2 id="shows-heading" class="headline-lg">Shows &amp; <em>Exhibitions</em></h2>
+          </div>
+        </div>
+
+        <ul class="shows-list">
+          {{- range . }}
+          <li class="shows-row">
+            <time class="shows-date">{{ .date }}</time>
+            <span class="shows-title">
+              {{ .title }}
+              {{- if strings.Contains .title "Place" }}
+              <span class="badge badge--lavender">Award</span>
+              {{- end }}
+            </span>
+            <span class="shows-venue">{{ .venue }}</span>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
     </section>
     {{- end }}
+
+    {{/* ---- 4. Commission CTA Band (Pale Water Blue) ---- */}}
+    <section class="band band--water band--compact">
+      <div class="container commission-strip">
+        <div class="commission-strip-copy">
+          <p class="eyebrow">Connect with the Studio</p>
+          <h2 class="headline-md">Explore Laurie&rsquo;s portfolio or commission a painting</h2>
+          <p class="body-sm">Available for custom oils and pastels, exhibition inquiries, and studio visits in Annapolis.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="{{ "/contact/" | relURL }}#commission">Get in Touch</a>
+          <a class="btn btn-outline" href="{{ "/portfolio/" | relURL }}">View Portfolio</a>
+        </div>
+      </div>
+    </section>
   </article>
 {{ end }}

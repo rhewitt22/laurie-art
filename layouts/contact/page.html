@@ -1,25 +1,81 @@
 {{ define "main" }}
   <article class="contact-page">
-    <h1>{{ .Title }}</h1>
-    <div class="contact-intro">
-      {{ .Content }}
-    </div>
+    <section class="band band--linen">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info-col">
+            <header class="page-header">
+              <p class="eyebrow">Studio &amp; Commissions</p>
+              <h1 class="display-lg">{{ .Title }} &amp; <em>Commissions</em></h1>
+            </header>
 
-    <!-- Replace action with a static form endpoint (e.g. Formspree or Web3Forms) when ready -->
-    <form class="contact-form" method="POST" action="#">
-      <div class="form-field">
-        <label for="contact-name">Name</label>
-        <input id="contact-name" name="name" type="text" autocomplete="name" required>
+            <div class="contact-intro">
+              {{ .Content }}
+            </div>
+
+            <div class="contact-details-card" id="commission">
+              <span class="badge badge--lavender">Open for Commissions</span>
+              <h2 style="margin-top: 0.75rem;">Commissioning a Painting</h2>
+              <p>
+                Whether you have a favorite view of the Chesapeake, a meaningful still life, or a question about a painting in the portfolio, Laurie would love to hear from you.
+              </p>
+              <ul class="commission-topics">
+                <li>Original oil paintings on canvas or panel</li>
+                <li>Soft pastel landscapes and floral still lifes</li>
+                <li>Availability &amp; framing details for existing works</li>
+                <li>Gallery, exhibition, and teaching inquiries</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="contact-form-col">
+            <div class="contact-form-card">
+              <h2>Send a Studio Note</h2>
+              <p class="contact-form-subtitle">Share what you have in mind and Laurie will reply personally.</p>
+
+              <!-- Replace action with a static form endpoint (e.g. Formspree or Web3Forms) when ready -->
+              <form class="contact-form" method="POST" action="#">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contact-name">Name</label>
+                    <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="contact-email">Email</label>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contact-topic">Inquiry Type</label>
+                    <select id="contact-topic" name="topic">
+                      <option value="Commission Inquiry">Commission Inquiry (Oil or Pastel)</option>
+                      <option value="Available Artwork Inquiry">Available Artwork Inquiry</option>
+                      <option value="Exhibition or Teaching">Exhibition or Teaching</option>
+                      <option value="General Question">General Question</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="contact-artwork">Artwork or Subject (Optional)</label>
+                    <input id="contact-artwork" name="artwork" type="text" placeholder="e.g., Cox Creek, Kent Island">
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message">Message</label>
+                  <textarea id="contact-message" name="message" rows="5" placeholder="Tell Laurie about the painting, commission idea, preferred medium, or approximate size..." required></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Send Message</button>
+                  <span class="form-note">Annapolis, Maryland Studio</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="form-field">
-        <label for="contact-email">Email</label>
-        <input id="contact-email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="form-field">
-        <label for="contact-message">Message</label>
-        <textarea id="contact-message" name="message" rows="5" required></textarea>
-      </div>
-      <button type="submit">Send Message</button>
-    </form>
+    </section>
   </article>
 {{ end }}
