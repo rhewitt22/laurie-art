@@ -1,0 +1,133 @@
+/* Design tokens generated with Google Stitch (Project 16749317640030353368)
+ * Theme: Impressionist Oils & Pastels — subtle coastal blues & sage greens,
+ *        warm sunlit linen surfaces, deep wisteria plum & soft lavender accents.
+ * Source of truth: DESIGN.md
+ */
+:root {
+  /* ---- Surfaces & Linen Canvas ---- */
+  --color-surface: #fbf9f6;
+  --color-surface-bright: #fbf9f6;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f5f3f0;
+  --color-canvas-warm: #f3f0ea;
+  --color-surface-container: #efeeeb;
+  --color-surface-high: #eae8e5;
+  --color-surface-highest: #e4e2df;
+  --color-surface-dim: #dbdad7;
+  --color-inverse-surface: #30312f;
+  --color-inverse-on-surface: #f2f0ed;
+
+  /* ---- Impressionist Greens & Coastal Blues ---- */
+  --color-water-blue: #e8eff2;
+  --color-sage-wash: #e6ece7;
+  --color-border-sage: #d8ddd7;
+  --color-tertiary: #31383b;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #484f52;
+  --color-on-tertiary-container: #b9c1c3;
+  --color-tertiary-fixed: #dde4e7;
+  --color-tertiary-fixed-dim: #c0c8cb;
+  --color-on-tertiary-fixed: #161d1f;
+  --color-on-tertiary-fixed-variant: #41484a;
+
+  /* ---- Purple & Lavender Accents ---- */
+  --color-primary: #432c61;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #5b437a;
+  --color-on-primary-container: #d1b4f3;
+  --color-primary-fixed: #eedcff;
+  --color-primary-fixed-dim: #d7bafa;
+  --color-on-primary-fixed: #260e43;
+  --color-on-primary-fixed-variant: #533b72;
+  --color-inverse-primary: #d7bafa;
+  --color-surface-tint: #6c538b;
+
+  --color-lavender-soft: #eae4f2;
+  --color-secondary: #605d68;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e6e0ee;
+  --color-on-secondary-container: #66636e;
+  --color-secondary-fixed: #e6e0ee;
+  --color-secondary-fixed-dim: #cac4d2;
+  --color-on-secondary-fixed: #1c1a24;
+  --color-on-secondary-fixed-variant: #484550;
+
+  /* ---- Ink, Outlines & Status ---- */
+  --color-on-surface: #1b1c1a;
+  --color-on-surface-variant: #4a454e;
+  --color-outline: #7b757f;
+  --color-outline-variant: #ccc4cf;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* ---- Typography ---- */
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --text-display-lg: clamp(2.25rem, 4vw, 3.5rem);
+  --leading-display-lg: 1.15;
+  --tracking-display-lg: -0.02em;
+
+  --text-headline-lg: clamp(1.75rem, 3vw, 2.5rem);
+  --leading-headline-lg: 1.2;
+  --tracking-headline-lg: -0.01em;
+
+  --text-headline-md: 1.75rem;
+  --leading-headline-md: 2.25rem;
+
+  --text-headline-sm: 1.375rem;
+  --leading-headline-sm: 1.875rem;
+
+  --text-body-lg: 1.125rem;
+  --leading-body-lg: 1.75rem;
+
+  --text-body-md: 1rem;
+  --leading-body-md: 1.625rem;
+
+  --text-body-sm: 0.875rem;
+  --leading-body-sm: 1.375rem;
+
+  --text-label-lg: 0.875rem;
+  --leading-label-lg: 1.25rem;
+  --tracking-label-lg: 0.04em;
+
+  --text-label-md: 0.75rem;
+  --leading-label-md: 1rem;
+  --tracking-label-md: 0.06em;
+
+  --text-label-sm: 0.6875rem;
+  --leading-label-sm: 1rem;
+  --tracking-label-sm: 0.08em;
+
+  /* ---- Spacing & Layout ---- */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --gutter: 1.5rem;
+  --margin: 2rem;
+  --max-width: 82.5rem;
+
+  /* ---- Shape & Elevation ---- */
+  --radius-sm: 0.125rem;
+  --radius-default: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  --shadow-gallery: 0 12px 32px -8px rgba(45, 42, 50, 0.06);
+  --shadow-gallery-hover: 0 18px 40px -10px rgba(45, 42, 50, 0.1);
+
+  /* ---- Semantic Aliases ---- */
+  --color-bg: var(--color-surface);
+  --color-text: var(--color-on-surface);
+  --color-text-muted: var(--color-on-surface-variant);
+  --color-accent: var(--color-primary-container);
+  --color-accent-hover: var(--color-primary);
+  --color-accent-soft: var(--color-lavender-soft);
+  --color-border: var(--color-border-sage);
+}
