@@ -1,3 +1,48 @@
 <footer class="site-footer">
-  <p>&copy; {{ now.Year }} {{ site.Title }}</p>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="site-title" href="{{ site.Home.RelPermalink }}">
+          <span class="site-title-name">{{ site.Title }}</span>
+        </a>
+        <p class="footer-tagline">
+          Impressionist oil paintings, pastels, watercolors, and wildlife illustrations inspired by the Chesapeake Bay and quiet still lifes.
+        </p>
+        <p class="footer-location">Annapolis, Maryland</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Portfolio</h2>
+        <ul class="footer-links">
+          {{- with site.GetPage "/portfolio" }}
+            {{- range .Sections.ByWeight }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{- end }}
+          {{- end }}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Studio</h2>
+        <ul class="footer-links">
+          <li><a href="{{ "/about/" | relURL }}">About Laurie</a></li>
+          <li><a href="{{ "/about/" | relURL }}#shows-heading">Exhibitions &amp; Awards</a></li>
+          <li><a href="{{ "/contact/" | relURL }}">Contact &amp; Commissions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-commission">
+        <h2 class="footer-heading">Commissions</h2>
+        <p class="footer-note">
+          Available for custom Chesapeake landscapes, intimate still lifes, and studio inquiries in oils and pastels.
+        </p>
+        <a class="btn btn-outline btn-sm" href="{{ "/contact/" | relURL }}">Start a Conversation</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ now.Year }} {{ site.Title }}. All rights reserved.</p>
+      <p class="footer-memberships">Member, Maryland Federation of Art &middot; Maryland Hall for the Arts</p>
+    </div>
+  </div>
 </footer>

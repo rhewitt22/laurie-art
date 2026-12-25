@@ -1,11 +1,18 @@
 <header class="site-header">
-  <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-  {{- with site.Menus.main }}
-  <nav class="site-nav" aria-label="Main navigation">
-    {{- range . }}
-    {{- $isCurrent := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
-    <a href="{{ .URL }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .Name }}</a>
+  <div class="container site-header-inner">
+    <a class="site-title" href="{{ site.Home.RelPermalink }}">
+      <span class="site-title-name">{{ site.Title }}</span>
+      <span class="site-title-sub">Annapolis, Maryland</span>
+    </a>
+
+    {{- with site.Menus.main }}
+    <nav class="site-nav" aria-label="Main navigation">
+      {{- range . }}
+      {{- $isCurrent := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+      <a class="site-nav-link" href="{{ .URL }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      <a class="btn btn-secondary btn-sm site-nav-cta" href="{{ "/contact/" | relURL }}#commission">Commissions</a>
+    </nav>
     {{- end }}
-  </nav>
-  {{- end }}
+  </div>
 </header>

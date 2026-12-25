@@ -1,6 +1,12 @@
 {{ define "main" }}
-  <article>
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
-  </article>
+  <section class="band band--linen">
+    <div class="container">
+      <article class="prose">
+        <header class="page-header">
+          <h1 class="headline-lg">{{ .Title }}</h1>
+        </header>
+        {{ .Content }}
+      </article>
+    </div>
+  </section>
 {{ end }}

@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Title }} — Impressionist Oils &amp; Pastels{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
 {{- with or .Description site.Params.description }}
 <meta name="description" content="{{ . }}">
 {{- end }}
@@ -15,4 +15,13 @@
 <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous">
 {{- else }}
 <link rel="stylesheet" href="{{ $styles.RelPermalink }}">
+{{- end }}
+{{- with resources.Get "js/gallery.js" }}
+  {{- $script := . }}
+  {{- if hugo.IsProduction }}
+    {{- $script = $script | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{- else }}
+<script defer src="{{ $script.RelPermalink }}"></script>
+  {{- end }}
 {{- end }}
