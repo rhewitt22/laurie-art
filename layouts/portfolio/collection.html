@@ -1,0 +1,87 @@
+{{ define "main" }}
+  {{- $colSlug := .File.ContentBaseName }}
+  {{- if eq $colSlug "_index" }}
+    {{- $colSlug = path.Base .RelPermalink }}
+  {{- end }}
+  {{- $badgeClass := "badge--water" }}
+  {{- if or (eq $colSlug "oil-paintings") (eq $colSlug "pastels") }}
+    {{- $badgeClass = "badge--lavender" }}
+  {{- end }}
+  {{- $works := .RegularPages.ByWeight }}
+
+  <article>
+    <section class="band band--linen band--compact">
+      <div class="container">
+        <header class="page-header">
+          <p class="breadcrumb"><a href="{{ .Parent.RelPermalink }}">&larr; Back to {{ .Parent.Title }}</a></p>
+          <div class="page-header-meta">
+            <span class="badge {{ $badgeClass }}">{{ .Title }}</span>
+            <span class="badge badge--slate">{{ len $works }} works</span>
+          </div>
+          <h1 class="display-lg">{{ .Title }}</h1>
+          {{- if .Content }}
+          <div class="body-lg">
+            {{ .Content }}
+          </div>
+          {{- end }}
+        </header>
+      </div>
+    </section>
+
+    <section class="band band--low" aria-label="{{ .Title }} gallery">
+      <div class="container">
+        <div class="artwork-grid">
+          {{- range $works }}
+            {{- partial "artwork-card.html" (dict "work" . "crop" false) }}
+          {{- end }}
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--water band--compact">
+      <div class="container commission-strip">
+        <div class="commission-strip-copy">
+          <p class="eyebrow">Studio Inquiries</p>
+          <h2 class="headline-md">Interested in a piece from {{ .Title }}?</h2>
+          <p class="body-sm">Select any artwork above for details, or reach out to ask about availability and commissions.</p>
+        </div>
+        <a class="btn btn-primary" href="{{ "/contact/" | relURL }}">Contact Laurie</a>
+      </div>
+    </section>
+
+    {{- $siblings := .Parent.Sections.ByWeight }}
+    {{- $prev := false }}
+    {{- $next := false }}
+    {{- range $i, $s := $siblings }}
+      {{- if eq $s.RelPermalink $.RelPermalink }}
+        {{- if gt $i 0 }}
+          {{- $prev = index $siblings (sub $i 1) }}
+        {{- end }}
+        {{- if lt (add $i 1) (len $siblings) }}
+          {{- $next = index $siblings (add $i 1) }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+
+    <section class="band band--linen band--compact">
+      <div class="container">
+        <nav class="collection-pager" aria-label="Collection navigation">
+          {{- with $prev }}
+          <a class="pager-link" href="{{ .RelPermalink }}">
+            <span class="pager-direction">&larr; Previous Collection</span>
+            <span class="pager-title">{{ .Title }}</span>
+          </a>
+          {{- else }}
+          <span></span>
+          {{- end }}
+          {{- with $next }}
+          <a class="pager-link pager-link--next" href="{{ .RelPermalink }}">
+            <span class="pager-direction">Next Collection &rarr;</span>
+            <span class="pager-title">{{ .Title }}</span>
+          </a>
+          {{- end }}
+        </nav>
+      </div>
+    </section>
+  </article>
+{{ end }}

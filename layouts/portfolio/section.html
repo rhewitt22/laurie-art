@@ -1,27 +1,59 @@
 {{ define "main" }}
-  <header class="page-intro">
-    <h1>{{ or .Params.heading .Title }}</h1>
-    {{ .Content }}
-  </header>
+  <section class="band band--linen band--compact">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Portfolio</p>
+        <h1 class="display-lg">{{ or .Params.heading .Title }}</h1>
+        <div class="body-lg">
+          {{ .Content }}
+        </div>
+      </header>
+    </div>
+  </section>
 
-  <div class="collection-grid">
-    {{- range .Pages.ByWeight }}
-    {{- $page := . }}
-    <a class="collection-card" href="{{ .RelPermalink }}">
-      {{- with $page.Params.cover }}
-        {{- with $page.Resources.Get . }}
-          {{- $thumb := .Fill "720x540 Center webp q82" }}
-          <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $page.Title }}" loading="lazy" decoding="async">
+  <section class="band band--warm" aria-label="Artwork collections">
+    <div class="container">
+      <div class="collection-grid">
+        {{- range .Sections.ByWeight }}
+        {{- $page := . }}
+        {{- $slug := path.Base $page.RelPermalink }}
+        {{- $badgeClass := "badge--water" }}
+        {{- if or (eq $slug "oil-paintings") (eq $slug "pastels") }}
+          {{- $badgeClass = "badge--lavender" }}
         {{- end }}
-      {{- end }}
-      <div class="collection-card-body">
-        <h2>{{ .Title }}</h2>
-        <p class="collection-count">{{ len .Params.artworks }} works</p>
-        {{- with .Description }}
-        <p class="collection-desc">{{ . }}</p>
+        <a class="collection-card" href="{{ $page.RelPermalink }}">
+          {{- with $page.Params.cover }}
+            {{- with $page.Resources.Get . }}
+              {{- $thumb := .Fill "780x585 Center webp q84" }}
+              <div class="collection-card-media">
+                <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $page.Title }}" loading="lazy" decoding="async">
+              </div>
+            {{- end }}
+          {{- end }}
+          <div class="collection-card-body">
+            <div class="collection-card-top">
+              <span class="badge {{ $badgeClass }}">{{ len $page.RegularPages }} works</span>
+            </div>
+            <h2>{{ $page.Title }}</h2>
+            {{- with $page.Description }}
+            <p class="collection-desc">{{ . }}</p>
+            {{- end }}
+            <span class="collection-card-cta">View Collection &rarr;</span>
+          </div>
+        </a>
         {{- end }}
       </div>
-    </a>
-    {{- end }}
-  </div>
+    </div>
+  </section>
+
+  <section class="band band--water band--compact">
+    <div class="container commission-strip">
+      <div class="commission-strip-copy">
+        <p class="eyebrow">Commissions &amp; Inquiries</p>
+        <h2 class="headline-md">Looking for a custom Chesapeake landscape or still life?</h2>
+        <p class="body-sm">Laurie welcomes inquiries about available paintings as well as bespoke oil and pastel commissions.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ "/contact/" | relURL }}#commission">Inquire Now</a>
+    </div>
+  </section>
 {{ end }}

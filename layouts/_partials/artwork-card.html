@@ -1,0 +1,56 @@
+{{- $work := .work }}
+{{- $crop := .crop | default false }}
+{{- $col := $work.Parent }}
+{{- with $col.Resources.Get $work.Params.image }}
+  {{- $thumb := "" }}
+  {{- if $crop }}
+    {{- $thumb = .Fill "720x540 Center webp q84" }}
+  {{- else }}
+    {{- $thumb = .Resize "760x webp q84" }}
+  {{- end }}
+
+  {{- $status := $work.Params.status }}
+  {{- $statusLower := lower (or $status "") }}
+  {{- $isSold := or (eq $statusLower "sold") (strings.Contains $statusLower "private") (strings.Contains $statusLower "not for sale") }}
+  {{- $statusClass := "badge--lavender" }}
+  {{- if $isSold }}
+    {{- $statusClass = "badge--water" }}
+  {{- end }}
+
+  {{- $metaParts := slice }}
+  {{- with $work.Params.medium }}{{- $metaParts = $metaParts | append . }}{{- end }}
+  {{- with $work.Params.dimensions }}{{- $metaParts = $metaParts | append . }}{{- end }}
+  {{- with $work.Params.year }}{{- $metaParts = $metaParts | append . }}{{- end }}
+
+  {{- $subParts := slice }}
+  {{- with $work.Params.location }}{{- $subParts = $subParts | append . }}{{- end }}
+  {{- with $work.Params.framed }}{{- $subParts = $subParts | append . }}{{- end }}
+  {{- $showPrice := and $work.Params.price (not $isSold) }}
+
+  <figure class="artwork-card">
+    <a class="artwork-card-anchor" href="{{ $work.RelPermalink }}">
+      <div class="artwork-link">
+        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $work.Params.alt }}" loading="lazy" decoding="async">
+      </div>
+      <figcaption class="artwork-placard">
+        <div class="artwork-placard-header">
+          <span class="artwork-placard-title">{{ $work.Title }}</span>
+          {{- with $status }}
+          <span class="badge {{ $statusClass }}">{{ . }}</span>
+          {{- end }}
+        </div>
+        {{- if gt (len $metaParts) 0 }}
+        <span class="artwork-placard-meta">{{ delimit $metaParts " · " }}</span>
+        {{- end }}
+        {{- if or (gt (len $subParts) 0) $showPrice }}
+        <div class="artwork-placard-footer">
+          <span class="artwork-placard-sub">{{ delimit $subParts " · " }}</span>
+          {{- if $showPrice }}
+          <span class="artwork-placard-price">{{ $work.Params.price }}</span>
+          {{- end }}
+        </div>
+        {{- end }}
+      </figcaption>
+    </a>
+  </figure>
+{{- end }}

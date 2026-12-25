@@ -5,6 +5,14 @@ title = 'Laurie Hewitt Art'
 [params]
   description = 'Annapolis artist Laurie Hewitt shares her collection of oil paintings, pastels, watercolors, and wildlife illustrations.'
 
+[module]
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  [[module.mounts]]
+    source = 'data'
+    target = 'assets/data'
+
 [[menus.main]]
   name = 'Home'
   pageRef = '/'

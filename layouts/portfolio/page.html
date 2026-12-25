@@ -1,38 +1,228 @@
 {{ define "main" }}
-  <article>
-    <header class="page-intro">
-      <p class="breadcrumb"><a href="{{ .Parent.RelPermalink }}">&larr; {{ .Parent.Title }}</a></p>
-      <h1>{{ .Title }}</h1>
-      {{ .Content }}
-    </header>
+  {{- $col := .Parent }}
+  {{- $colSlug := .Params.collection_slug }}
+  {{- $badgeClass := "badge--water" }}
+  {{- if or (eq $colSlug "oil-paintings") (eq $colSlug "pastels") }}
+    {{- $badgeClass = "badge--lavender" }}
+  {{- end }}
+  {{- $img := $col.Resources.Get .Params.image }}
 
-    <div class="artwork-grid">
-      {{- $page := . }}
-      {{- range .Params.artworks }}
-        {{- $art := . }}
-        {{- with $page.Resources.Get $art.image }}
-          {{- $thumb := .Resize "720x webp q82" }}
-          <figure class="artwork-card">
-            <a href="{{ .RelPermalink }}" target="_blank" rel="noopener">
-              <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $art.alt }}" loading="lazy" decoding="async">
-            </a>
-            {{- with $art.title }}
-            <figcaption>{{ . }}</figcaption>
+  <article class="artwork-detail-page">
+    {{/* ---- 1. Artwork Stage & Metadata Placard (Sunlit Linen Canvas) ---- */}}
+    <section class="band band--linen band--compact">
+      <div class="container">
+        <nav class="breadcrumb breadcrumb--trail" aria-label="Breadcrumb">
+          <a href="{{ "/portfolio/" | relURL }}">Portfolio</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="{{ $col.RelPermalink }}">{{ $col.Title }}</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">{{ .Title }}</span>
+        </nav>
+
+        <div class="artwork-detail-grid">
+          <div class="artwork-detail-stage">
+            {{- with $img }}
+              {{- $display := .Resize "1400x webp q88" }}
+              <figure class="artwork-detail-frame">
+                <a class="artwork-detail-zoom" href="{{ .RelPermalink }}" data-lightbox-trigger data-title="{{ $.Title }}" data-medium="{{ $.Params.medium }}" data-alt="{{ $.Params.alt }}">
+                  <img src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ $.Params.alt }}" fetchpriority="high" decoding="async">
+                </a>
+                <figcaption class="artwork-detail-bar">
+                  <span class="artwork-detail-bar-note">Click painting to inspect full size</span>
+                  <a class="artwork-zoom-link" href="{{ .RelPermalink }}" target="_blank" rel="noopener">Open original &nearr;</a>
+                </figcaption>
+              </figure>
             {{- end }}
-          </figure>
+          </div>
+
+          <aside class="artwork-detail-info">
+            {{- $status := .Params.status }}
+            {{- $statusLower := lower (or $status "") }}
+            {{- $isSold := or (eq $statusLower "sold") (strings.Contains $statusLower "private") (strings.Contains $statusLower "not for sale") }}
+            {{- $statusClass := "badge--lavender" }}
+            {{- if $isSold }}
+              {{- $statusClass = "badge--water" }}
+            {{- end }}
+            <div class="artwork-placard-panel">
+              <div class="badge-row" style="margin-bottom: var(--space-md);">
+                <span class="badge {{ $badgeClass }}">{{ .Params.medium }}</span>
+                {{- with $status }}
+                <span class="badge {{ $statusClass }}">{{ . }}</span>
+                {{- end }}
+                {{- with .Params.framed }}
+                <span class="badge badge--sage">{{ . }}</span>
+                {{- end }}
+              </div>
+
+              <h1 class="headline-lg artwork-detail-title">{{ .Title }}</h1>
+
+              {{- with .Params.artwork_description }}
+              <p class="body-lg artwork-detail-desc">{{ . }}</p>
+              {{- end }}
+
+              {{- $orientation := "" }}
+              {{- with $img }}
+                {{- $ratio := div (float .Width) (float .Height) }}
+                {{- if gt $ratio 1.08 }}
+                  {{- $orientation = "Landscape" }}
+                {{- else if lt $ratio 0.92 }}
+                  {{- $orientation = "Portrait" }}
+                {{- else }}
+                  {{- $orientation = "Square" }}
+                {{- end }}
+              {{- end }}
+
+              <dl class="artwork-meta-list">
+                <div class="artwork-meta-row">
+                  <dt>Artist</dt>
+                  <dd><a href="{{ "/about/" | relURL }}">Laurie Hewitt</a></dd>
+                </div>
+                <div class="artwork-meta-row">
+                  <dt>Collection</dt>
+                  <dd><a href="{{ $col.RelPermalink }}">{{ $col.Title }}</a></dd>
+                </div>
+                <div class="artwork-meta-row">
+                  <dt>Medium</dt>
+                  <dd>{{ .Params.medium }}</dd>
+                </div>
+                {{- with .Params.dimensions }}
+                <div class="artwork-meta-row">
+                  <dt>Dimensions</dt>
+                  <dd>{{ . }}</dd>
+                </div>
+                {{- end }}
+                {{- with .Params.framed }}
+                <div class="artwork-meta-row">
+                  <dt>Framing</dt>
+                  <dd>{{ . }}</dd>
+                </div>
+                {{- end }}
+                {{- with .Params.year }}
+                <div class="artwork-meta-row">
+                  <dt>Year</dt>
+                  <dd>{{ . }}</dd>
+                </div>
+                {{- end }}
+                {{- with .Params.location }}
+                <div class="artwork-meta-row">
+                  <dt>Location</dt>
+                  <dd>{{ . }}</dd>
+                </div>
+                {{- end }}
+                {{- with .Params.exhibition }}
+                <div class="artwork-meta-row">
+                  <dt>Exhibition</dt>
+                  <dd>{{ . }}</dd>
+                </div>
+                {{- end }}
+                {{- with $orientation }}
+                <div class="artwork-meta-row">
+                  <dt>Orientation</dt>
+                  <dd>{{ . }}</dd>
+                </div>
+                {{- end }}
+                <div class="artwork-meta-row">
+                  <dt>Availability</dt>
+                  <dd>{{ or $status "Inquire for availability" }}</dd>
+                </div>
+                {{- if and .Params.price (not $isSold) }}
+                <div class="artwork-meta-row">
+                  <dt>Price</dt>
+                  <dd class="artwork-meta-price">{{ .Params.price }}</dd>
+                </div>
+                {{- end }}
+                <div class="artwork-meta-row">
+                  <dt>Catalogue</dt>
+                  <dd>#{{ printf "%02d" .Params.catalogue_number }} of {{ .Params.collection_count }}</dd>
+                </div>
+              </dl>
+
+              <div class="artwork-detail-actions">
+                {{- if $isSold }}
+                <a class="btn btn-primary" href="{{ printf "/contact/?commission=%s#commission" (.Title | urlquery) | relURL }}">Commission a Similar Work</a>
+                <a class="btn btn-secondary" href="{{ printf "/contact/?artwork=%s" (.Title | urlquery) | relURL }}">Ask About Similar Pieces</a>
+                {{- else }}
+                <a class="btn btn-primary" href="{{ printf "/contact/?artwork=%s" (.Title | urlquery) | relURL }}">Inquire About This Piece</a>
+                <a class="btn btn-secondary" href="{{ printf "/contact/?commission=%s#commission" (.Title | urlquery) | relURL }}">Commission a Similar Work</a>
+                {{- end }}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    {{/* ---- 2. Previous / Next Artwork Navigation ---- */}}
+    {{- $works := $col.RegularPages.ByWeight }}
+    {{- $currentIdx := -1 }}
+    {{- $prev := false }}
+    {{- $next := false }}
+    {{- range $i, $w := $works }}
+      {{- if eq $w.RelPermalink $.RelPermalink }}
+        {{- $currentIdx = $i }}
+        {{- if gt $i 0 }}
+          {{- $prev = index $works (sub $i 1) }}
+        {{- end }}
+        {{- if lt (add $i 1) (len $works) }}
+          {{- $next = index $works (add $i 1) }}
         {{- end }}
       {{- end }}
-    </div>
+    {{- end }}
 
-    <nav class="collection-pager" aria-label="Collection navigation">
-      {{- with .PrevInSection }}
-      <a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>
-      {{- else }}
-      <span></span>
+    <section class="band band--low band--compact">
+      <div class="container">
+        <nav class="collection-pager" aria-label="Artwork navigation">
+          {{- with $prev }}
+          <a class="pager-link" href="{{ .RelPermalink }}">
+            <span class="pager-direction">&larr; Previous Work</span>
+            <span class="pager-title">{{ .Title }}</span>
+          </a>
+          {{- else }}
+          <span></span>
+          {{- end }}
+          {{- with $next }}
+          <a class="pager-link pager-link--next" href="{{ .RelPermalink }}">
+            <span class="pager-direction">Next Work &rarr;</span>
+            <span class="pager-title">{{ .Title }}</span>
+          </a>
+          {{- end }}
+        </nav>
+      </div>
+    </section>
+
+    {{/* ---- 3. More from Collection Band (Warm Raw Linen) ---- */}}
+    {{- $related := slice }}
+    {{- $total := len $works }}
+    {{- if gt $total 1 }}
+      {{- range $offset := slice 1 2 3 4 }}
+        {{- if lt (len $related) (math.Min 4 (sub $total 1)) }}
+          {{- $idx := mod (add $currentIdx $offset) $total }}
+          {{- $candidate := index $works $idx }}
+          {{- if ne $candidate.RelPermalink $.RelPermalink }}
+            {{- $related = $related | append $candidate }}
+          {{- end }}
+        {{- end }}
       {{- end }}
-      {{- with .NextInSection }}
-      <a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>
-      {{- end }}
-    </nav>
+    {{- end }}
+
+    {{- if gt (len $related) 0 }}
+    <section class="band band--warm" aria-labelledby="more-works-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <p class="eyebrow">Continue Exploring</p>
+            <h2 id="more-works-heading" class="headline-md">More from <em>{{ $col.Title }}</em></h2>
+          </div>
+          <a class="section-link" href="{{ $col.RelPermalink }}">View all {{ len $works }} works &rarr;</a>
+        </div>
+
+        <div class="artwork-grid artwork-grid--four artwork-grid--featured">
+          {{- range $related }}
+            {{- partial "artwork-card.html" (dict "work" . "crop" true) }}
+          {{- end }}
+        </div>
+      </div>
+    </section>
+    {{- end }}
   </article>
 {{ end }}

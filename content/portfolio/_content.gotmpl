@@ -1,0 +1,100 @@
+{{/* Content adapter: generates a detail page for each artwork row in data/artworks.csv */}}
+{{- with resources.Get "data/artworks.csv" }}
+  {{- $rows := . | transform.Unmarshal (dict "format" "csv") }}
+  {{- if gt (len $rows) 1 }}
+    {{/* Read collection metadata (title, default_medium) from each collection _index.md */}}
+    {{- $collections := dict }}
+    {{- range os.ReadDir "content/portfolio" }}
+      {{- if .IsDir }}
+        {{- $colDir := .Name }}
+        {{- $indexPath := printf "content/portfolio/%s/_index.md" $colDir }}
+        {{- if os.FileExists $indexPath }}
+          {{- $parts := split (os.ReadFile $indexPath) "+++" }}
+          {{- if ge (len $parts) 3 }}
+            {{- $fm := index $parts 1 | transform.Unmarshal (dict "format" "toml") }}
+            {{- $collections = merge $collections (dict $colDir (dict
+              "title" (or $fm.title $colDir)
+              "default_medium" (or $fm.default_medium (or $fm.title $colDir))
+            )) }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+
+    {{/* Parse CSV rows into records keyed by header name and count totals per collection */}}
+    {{- $headers := index $rows 0 }}
+    {{- $records := slice }}
+    {{- $totals := dict }}
+    {{- range $row := after 1 $rows }}
+      {{- $rec := dict }}
+      {{- range $i, $h := $headers }}
+        {{- $key := strings.TrimSpace $h }}
+        {{- $val := "" }}
+        {{- if lt $i (len $row) }}
+          {{- $val = strings.TrimSpace (index $row $i) }}
+        {{- end }}
+        {{- if $key }}
+          {{- $rec = merge $rec (dict $key $val) }}
+        {{- end }}
+      {{- end }}
+      {{- $col := index $rec "collection" }}
+      {{- $img := index $rec "image" }}
+      {{- if and $col $img }}
+        {{- $records = $records | append $rec }}
+        {{- $prevTotal := or (index $totals $col) 0 }}
+        {{- $totals = merge $totals (dict $col (add $prevTotal 1)) }}
+      {{- end }}
+    {{- end }}
+
+    {{/* Emit one Hugo Page per artwork row, preserving CSV order within each collection */}}
+    {{- $counts := dict }}
+    {{- range $rec := $records }}
+      {{- $colDir := index $rec "collection" }}
+      {{- $imgName := index $rec "image" }}
+      {{- $colMeta := or (index $collections $colDir) (dict "title" $colDir "default_medium" $colDir) }}
+      {{- $colTitle := index $colMeta "title" }}
+      {{- $defaultMedium := index $colMeta "default_medium" }}
+
+      {{- $num := add (or (index $counts $colDir) 0) 1 }}
+      {{- $counts = merge $counts (dict $colDir $num) }}
+      {{- $total := or (index $totals $colDir) $num }}
+
+      {{- $base := strings.TrimSuffix (path.Ext $imgName) $imgName }}
+      {{- $slug := replaceRE "^[0-9]+-" "" $base }}
+      {{- $rawTitle := index $rec "title" }}
+      {{- $title := or $rawTitle (printf "%s #%d" $colTitle $num) }}
+      {{- $medium := or (index $rec "medium") $defaultMedium }}
+      {{- $alt := or (index $rec "alt") $title }}
+      {{- $desc := index $rec "description" }}
+      {{- $metaDesc := or $desc (printf "%s — %s by Annapolis artist Laurie Hewitt." $title $medium) }}
+
+      {{- $params := dict
+        "image" $imgName
+        "alt" $alt
+        "medium" $medium
+        "collection_title" $colTitle
+        "collection_slug" $colDir
+        "catalogue_number" $num
+        "collection_count" $total
+        "dimensions" (index $rec "dimensions")
+        "year" (index $rec "year")
+        "status" (index $rec "status")
+        "price" (index $rec "price")
+        "framed" (index $rec "framed")
+        "location" (index $rec "location")
+        "exhibition" (index $rec "exhibition")
+        "artwork_description" $desc
+        "description" $metaDesc
+        "has_explicit_title" (ne $rawTitle "")
+      }}
+
+      {{- $.AddPage (dict
+        "kind" "page"
+        "path" (printf "%s/%s" $colDir $slug)
+        "title" $title
+        "weight" $num
+        "params" $params
+      ) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
