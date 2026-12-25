@@ -4,6 +4,7 @@ type = 'about'
 description = 'Who is Laurie Hewitt, how did she start her art journey, and where has she shown her work?'
 portrait = 'laurie-hewitt.jpg'
 portrait_alt = 'Laurie Kriss Hewitt'
+family_intro = 'Family artists include my Great Aunt Nan Sheets from Oklahoma City, OK, my grandmother Jeanette Quick Alexander, my grandfather Roy Alexander, and mother, Barbara Alexander Kriss.'
 
 [[family_artworks]]
   image = 'nan-sheets-house-of-seven-gables.jpg'
@@ -24,6 +25,11 @@ portrait_alt = 'Laurie Kriss Hewitt'
   image = 'barbara-kriss-portrait-of-laurie.jpg'
   caption = 'Portrait of Laurie by Barbara Alexander Kriss'
   alt = 'A portrait of Laurie Hewitt by her mother Barbara Alexander Kriss'
+
+[[shows]]
+  title = 'Annapolis Visitor Center Show'
+  venue = 'Annapolis, Maryland'
+  date = 'December 2026'
 
 [[shows]]
   title = "Paul's Homewood Cafe"
