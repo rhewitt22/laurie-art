@@ -69,12 +69,19 @@
     });
   }
 
-  // Pre-fill artwork or commission inquiry field on /contact/
+  // Pre-fill artwork or commission inquiry field and FormSubmit helpers on /contact/
   const params = new URLSearchParams(window.location.search);
   const artworkParam = params.get("artwork");
   const commissionParam = params.get("commission");
   const subjectInput = document.getElementById("contact-artwork");
   const topicSelect = document.getElementById("contact-topic");
+  const hiddenSubject = document.getElementById("contact-subject");
+  const sentNotice = document.getElementById("contact-sent");
+
+  if (params.get("sent") === "1" && sentNotice) {
+    sentNotice.hidden = false;
+  }
+
   if (artworkParam && subjectInput) {
     subjectInput.value = artworkParam;
     if (topicSelect) {
@@ -85,5 +92,17 @@
     if (topicSelect) {
       topicSelect.value = "Commission Inquiry";
     }
+  }
+
+  if (hiddenSubject && topicSelect) {
+    const syncSubject = () => {
+      const piece = subjectInput ? subjectInput.value.trim() : "";
+      hiddenSubject.value = piece
+        ? `${topicSelect.value}: ${piece} — Laurie Hewitt Art`
+        : `${topicSelect.value} — Laurie Hewitt Art`;
+    };
+    topicSelect.addEventListener("change", syncSubject);
+    subjectInput?.addEventListener("input", syncSubject);
+    syncSubject();
   }
 })();
