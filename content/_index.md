@@ -2,8 +2,8 @@
 title = 'Laurie Hewitt Art'
 description = "Annapolis artist Laurie Hewitt shares her artwork — oil paintings, pastels, watercolors, and wildlife illustrations."
 hero_image = 'candlestick-butte-canyonlands-national-park.jpg'
-hero_title = 'Candlestick Butte, Canyonlands National Park'
-hero_alt = 'Candlestick Butte, Canyonlands National Park — oil painting by Laurie Hewitt'
+hero_title = 'Candlestick Butte'
+hero_alt = 'Candlestick Butte — oil painting by Laurie Hewitt'
 hero_detail = '/portfolio/oil-paintings/candlestick-butte-canyonlands-national-park'
 +++
 
