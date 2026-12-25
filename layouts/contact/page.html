@@ -33,8 +33,16 @@
               <h2>Send a Studio Note</h2>
               <p class="contact-form-subtitle">Share what you have in mind and Laurie will reply personally.</p>
 
-              <!-- Replace action with a static form endpoint (e.g. Formspree or Web3Forms) when ready -->
-              <form class="contact-form" method="POST" action="#">
+              <div id="contact-sent" class="form-notice" role="status" hidden>
+                Thank you for your note! Laurie has received your message and will reply soon.
+              </div>
+
+              <form class="contact-form" method="POST" action="https://formsubmit.co/lkhewitt@comcast.net">
+                <input type="hidden" name="_subject" id="contact-subject" value="New inquiry from Laurie Hewitt Art">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="{{ .Permalink }}?sent=1">
+                <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                 <div class="form-row">
                   <div class="form-field">
                     <label for="contact-name">Name</label>
