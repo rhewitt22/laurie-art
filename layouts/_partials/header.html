@@ -11,7 +11,7 @@
       {{- $isCurrent := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
       <a class="site-nav-link" href="{{ .URL }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .Name }}</a>
       {{- end }}
-      <a class="btn btn-secondary btn-sm site-nav-cta" href="{{ "/contact/" | relURL }}#commission">Commissions</a>
+      <a class="btn btn-secondary btn-sm site-nav-cta" href="{{ "contact/" | relURL }}#commission">Commissions</a>
     </nav>
     {{- end }}
   </div>
