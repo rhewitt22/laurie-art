@@ -9,8 +9,7 @@
           Chesapeake marshlands, quiet coastal waters, and painterly still lifes created in oils, pastels, and watercolors by Annapolis fine artist Laurie Hewitt.
         </p>
         <div class="btn-group">
-          <a class="btn btn-primary" href="{{ "portfolio/" | relURL }}">Explore Portfolio</a>
-          <a class="btn btn-secondary" href="{{ "contact/" | relURL }}#commission">Commission a Work</a>
+          <a class="btn btn-primary" href="{{ "contact/" | relURL }}#commission">Commission a Work</a>
         </div>
         <div class="hero-meta">
           <div class="hero-meta-item">
@@ -29,10 +28,13 @@
       </div>
 
       <div class="hero-media">
-        {{- $heroDetail := site.GetPage "/portfolio/oil-paintings/cox-creek-kent-island" }}
+        {{- $heroDetail := false }}
+        {{- with .Params.hero_detail }}
+          {{- $heroDetail = site.GetPage . }}
+        {{- end }}
         {{- with .Params.hero_image }}
           {{- with $.Resources.Get . }}
-            {{- $hero := .Resize "1400x webp q85" }}
+            {{- $hero := .Fit "1400x1400 webp q88" }}
             <figure class="hero-frame">
               <div class="hero-frame-inner">
                 {{- with $heroDetail }}
@@ -50,7 +52,14 @@
                 {{- else }}
                 <span class="hero-placard-title">{{ . }}</span>
                 {{- end }}
-                <span class="hero-placard-meta">Oil on Canvas Panel &middot; Featured Work</span>
+                <span class="hero-placard-meta">
+                  {{- with $heroDetail -}}
+                    {{- or .Params.medium "Original Painting" -}}
+                    {{- with .Params.status }} &middot; {{ . }}{{- else -}}{{- with .Params.location }} &middot; {{ . }}{{- end -}}{{- end -}}
+                  {{- else -}}
+                    Featured Work
+                  {{- end -}}
+                </span>
               </figcaption>
               {{- end }}
             </figure>

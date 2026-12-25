@@ -623,8 +623,15 @@ textarea:focus-visible {
 }
 
 /* Gallery Mat Frame (Hero & Featured) */
+.hero-media {
+  display: flex;
+  justify-content: center;
+}
+
 .hero-frame {
   margin: 0;
+  width: fit-content;
+  max-width: 100%;
   padding: clamp(0.75rem, 2vw, 1.35rem);
   background-color: var(--color-surface-lowest);
   border: 1px solid var(--color-border-sage);
@@ -638,9 +645,11 @@ textarea:focus-visible {
 }
 
 .hero-frame img {
-  width: 100%;
-  max-height: 68vh;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  max-height: 74vh;
+  height: auto;
+  object-fit: contain;
   display: block;
 }
 
