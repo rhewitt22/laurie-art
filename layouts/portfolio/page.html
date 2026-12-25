@@ -1,0 +1,38 @@
+{{ define "main" }}
+  <article>
+    <header class="page-intro">
+      <p class="breadcrumb"><a href="{{ .Parent.RelPermalink }}">&larr; {{ .Parent.Title }}</a></p>
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+    </header>
+
+    <div class="artwork-grid">
+      {{- $page := . }}
+      {{- range .Params.artworks }}
+        {{- $art := . }}
+        {{- with $page.Resources.Get $art.image }}
+          {{- $thumb := .Resize "720x webp q82" }}
+          <figure class="artwork-card">
+            <a href="{{ .RelPermalink }}" target="_blank" rel="noopener">
+              <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $art.alt }}" loading="lazy" decoding="async">
+            </a>
+            {{- with $art.title }}
+            <figcaption>{{ . }}</figcaption>
+            {{- end }}
+          </figure>
+        {{- end }}
+      {{- end }}
+    </div>
+
+    <nav class="collection-pager" aria-label="Collection navigation">
+      {{- with .PrevInSection }}
+      <a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>
+      {{- else }}
+      <span></span>
+      {{- end }}
+      {{- with .NextInSection }}
+      <a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>
+      {{- end }}
+    </nav>
+  </article>
+{{ end }}

@@ -1,0 +1,44 @@
+{{ define "main" }}
+  <section class="hero">
+    {{- with .Params.hero_image }}
+      {{- with $.Resources.Get . }}
+        {{- $hero := .Resize "1400x webp q85" }}
+        <figure class="hero-figure">
+          <img src="{{ $hero.RelPermalink }}" width="{{ $hero.Width }}" height="{{ $hero.Height }}" alt="{{ $.Params.hero_alt }}" fetchpriority="high" decoding="async">
+          {{- with $.Params.hero_title }}
+          <figcaption>{{ . }}</figcaption>
+          {{- end }}
+        </figure>
+      {{- end }}
+    {{- end }}
+    <div class="hero-quote">
+      {{ .Content }}
+    </div>
+  </section>
+
+  {{- with site.GetPage "/portfolio" }}
+  <section class="home-portfolio" aria-labelledby="collections-heading">
+    <div class="section-heading">
+      <h2 id="collections-heading">Portfolio</h2>
+      <a href="{{ .RelPermalink }}">View all collections</a>
+    </div>
+    <div class="collection-grid">
+      {{- range .Pages.ByWeight }}
+      <a class="collection-card" href="{{ .RelPermalink }}">
+        {{- $page := . }}
+        {{- with $page.Params.cover }}
+          {{- with $page.Resources.Get . }}
+            {{- $thumb := .Fill "640x480 Center webp q82" }}
+            <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $page.Title }}" loading="lazy" decoding="async">
+          {{- end }}
+        {{- end }}
+        <div class="collection-card-body">
+          <h3>{{ .Title }}</h3>
+          <p class="collection-count">{{ len .Params.artworks }} works</p>
+        </div>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+{{ end }}

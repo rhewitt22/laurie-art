@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <header class="page-intro">
+    <h1>{{ or .Params.heading .Title }}</h1>
+    {{ .Content }}
+  </header>
+
+  <div class="collection-grid">
+    {{- range .Pages.ByWeight }}
+    {{- $page := . }}
+    <a class="collection-card" href="{{ .RelPermalink }}">
+      {{- with $page.Params.cover }}
+        {{- with $page.Resources.Get . }}
+          {{- $thumb := .Fill "720x540 Center webp q82" }}
+          <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $page.Title }}" loading="lazy" decoding="async">
+        {{- end }}
+      {{- end }}
+      <div class="collection-card-body">
+        <h2>{{ .Title }}</h2>
+        <p class="collection-count">{{ len .Params.artworks }} works</p>
+        {{- with .Description }}
+        <p class="collection-desc">{{ . }}</p>
+        {{- end }}
+      </div>
+    </a>
+    {{- end }}
+  </div>
+{{ end }}

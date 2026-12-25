@@ -1,0 +1,55 @@
+{{ define "main" }}
+  <article class="about-page">
+    <h1>{{ .Title }}</h1>
+
+    <div class="about-bio">
+      {{- with .Params.portrait }}
+        {{- with $.Resources.Get . }}
+          {{- $portrait := .Resize "640x webp q85" }}
+          <figure class="about-portrait">
+            <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="{{ $.Params.portrait_alt }}" fetchpriority="high" decoding="async">
+          </figure>
+        {{- end }}
+      {{- end }}
+      <div class="about-text">
+        {{ .Content }}
+      </div>
+    </div>
+
+    {{- with .Params.family_artworks }}
+    <section class="about-section" aria-labelledby="family-art-heading">
+      <h2 id="family-art-heading">Family of Artists</h2>
+      <p>Examples of work by my great-aunt Nan Sheets, my grandmother, grandfather, and mother.</p>
+      <div class="artwork-grid">
+        {{- range . }}
+          {{- $art := . }}
+          {{- with $.Resources.Get $art.image }}
+            {{- $thumb := .Resize "640x webp q82" }}
+            <figure class="artwork-card">
+              <a href="{{ .RelPermalink }}" target="_blank" rel="noopener">
+                <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $art.alt }}" loading="lazy" decoding="async">
+              </a>
+              <figcaption>{{ $art.caption }}</figcaption>
+            </figure>
+          {{- end }}
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    {{- with .Params.shows }}
+    <section class="about-section" aria-labelledby="shows-heading">
+      <h2 id="shows-heading">Shows &amp; Exhibitions</h2>
+      <ul class="shows-list">
+        {{- range . }}
+        <li>
+          <strong>{{ .title }}</strong>
+          <span>{{ .venue }}</span>
+          <time>{{ .date }}</time>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </article>
+{{ end }}
