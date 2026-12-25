@@ -630,7 +630,7 @@ textarea:focus-visible {
 
 .hero-frame {
   margin: 0;
-  width: fit-content;
+  width: min(100%, calc(72vh * var(--hero-ratio, 1.25)));
   max-width: 100%;
   padding: clamp(0.75rem, 2vw, 1.35rem);
   background-color: var(--color-surface-lowest);
@@ -645,11 +645,8 @@ textarea:focus-visible {
 }
 
 .hero-frame img {
-  width: auto;
-  max-width: 100%;
-  max-height: 74vh;
+  width: 100%;
   height: auto;
-  object-fit: contain;
   display: block;
 }
 

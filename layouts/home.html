@@ -35,7 +35,7 @@
         {{- with .Params.hero_image }}
           {{- with $.Resources.Get . }}
             {{- $hero := .Fit "1400x1400 webp q88" }}
-            <figure class="hero-frame">
+            <figure class="hero-frame" style="--hero-ratio: {{ printf "%.4f" (div (float $hero.Width) (float $hero.Height)) }};">
               <div class="hero-frame-inner">
                 {{- with $heroDetail }}
                 <a class="artwork-link" href="{{ .RelPermalink }}">
