@@ -25,6 +25,20 @@
                 <li>Availability &amp; framing details for existing works</li>
                 <li>Gallery, exhibition, and teaching inquiries</li>
               </ul>
+
+              {{- with .Params.commission_image }}
+                {{- with $.Resources.Get . }}
+                  {{- $photo := .Resize "960x webp q86" }}
+                  <figure class="contact-photo-frame">
+                    <a class="artwork-link" href="{{ .RelPermalink }}" data-lightbox-trigger data-inquirable="false" data-title="{{ or $.Params.commission_image_caption "Commission Example" }}" data-medium="Original Painting" data-alt="{{ $.Params.commission_image_alt }}">
+                      <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ $.Params.commission_image_alt }}" loading="lazy" decoding="async">
+                    </a>
+                    {{- with $.Params.commission_image_caption }}
+                    <figcaption class="contact-photo-caption">{{ . }}</figcaption>
+                    {{- end }}
+                  </figure>
+                {{- end }}
+              {{- end }}
             </div>
           </div>
 
